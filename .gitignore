@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# PhysioNet 2012 data is fetched by scripts/fetch_data.sh, never committed
+data/
+models/
+mlruns/
+mlruns.db
+*.log
