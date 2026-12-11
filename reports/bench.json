@@ -1,0 +1,207 @@
+{
+  "cohort": {
+    "stays": 12000,
+    "train_stays": 8000,
+    "test_stays": 4000,
+    "mortality_test": 0.1462
+  },
+  "discrimination": {
+    "hour_12": {
+      "model_auroc": 0.8223,
+      "model_auprc": 0.432,
+      "news2_auroc": 0.6305
+    },
+    "hour_24": {
+      "model_auroc": 0.8469,
+      "model_auprc": 0.4859,
+      "news2_auroc": 0.6731,
+      "saps1_auroc": 0.6578,
+      "sofa_auroc": 0.6357
+    },
+    "hour_36": {
+      "model_auroc": 0.8623,
+      "model_auprc": 0.5522,
+      "news2_auroc": 0.7023,
+      "saps1_auroc": 0.6578,
+      "sofa_auroc": 0.6357
+    },
+    "hour_47": {
+      "model_auroc": 0.8684,
+      "model_auprc": 0.5592,
+      "news2_auroc": 0.7152,
+      "saps1_auroc": 0.6578,
+      "sofa_auroc": 0.6357
+    }
+  },
+  "calibration_hour47": {
+    "brier": 0.0902,
+    "ece": 0.0221,
+    "mean_predicted": 0.1272,
+    "observed": 0.1462
+  },
+  "ward_simulation": {
+    "beds": 24,
+    "shifts": 728,
+    "policies": [
+      {
+        "policy": "news2_trigger",
+        "deaths_reviewed": 0.9692,
+        "median_hours_to_first_review_deaths": 6.0,
+        "review_ppv": 0.1641,
+        "reviews_per_shift_mean": 9.19,
+        "reviews_per_shift_p95": 14.0,
+        "total_reviews": 6692
+      },
+      {
+        "policy": "model_top1_per_shift",
+        "deaths_reviewed": 0.4462,
+        "median_hours_to_first_review_deaths": 18.0,
+        "review_ppv": 0.5028,
+        "reviews_per_shift_mean": 1.0,
+        "reviews_per_shift_p95": 1.0,
+        "total_reviews": 726
+      },
+      {
+        "policy": "news2_top1_per_shift",
+        "deaths_reviewed": 0.2923,
+        "median_hours_to_first_review_deaths": 21.0,
+        "review_ppv": 0.2865,
+        "reviews_per_shift_mean": 1.0,
+        "reviews_per_shift_p95": 1.0,
+        "total_reviews": 726
+      },
+      {
+        "policy": "model_top2_per_shift",
+        "deaths_reviewed": 0.6615,
+        "median_hours_to_first_review_deaths": 16.0,
+        "review_ppv": 0.4135,
+        "reviews_per_shift_mean": 1.99,
+        "reviews_per_shift_p95": 2.0,
+        "total_reviews": 1451
+      },
+      {
+        "policy": "news2_top2_per_shift",
+        "deaths_reviewed": 0.4684,
+        "median_hours_to_first_review_deaths": 19.0,
+        "review_ppv": 0.2543,
+        "reviews_per_shift_mean": 1.99,
+        "reviews_per_shift_p95": 2.0,
+        "total_reviews": 1451
+      },
+      {
+        "policy": "model_top3_per_shift",
+        "deaths_reviewed": 0.7949,
+        "median_hours_to_first_review_deaths": 14.0,
+        "review_ppv": 0.3605,
+        "reviews_per_shift_mean": 2.99,
+        "reviews_per_shift_p95": 3.0,
+        "total_reviews": 2175
+      },
+      {
+        "policy": "news2_top3_per_shift",
+        "deaths_reviewed": 0.6103,
+        "median_hours_to_first_review_deaths": 16.0,
+        "review_ppv": 0.2307,
+        "reviews_per_shift_mean": 2.99,
+        "reviews_per_shift_p95": 3.0,
+        "total_reviews": 2176
+      },
+      {
+        "policy": "model_top4_per_shift",
+        "deaths_reviewed": 0.8769,
+        "median_hours_to_first_review_deaths": 13.0,
+        "review_ppv": 0.3146,
+        "reviews_per_shift_mean": 3.98,
+        "reviews_per_shift_p95": 4.0,
+        "total_reviews": 2899
+      },
+      {
+        "policy": "news2_top4_per_shift",
+        "deaths_reviewed": 0.7316,
+        "median_hours_to_first_review_deaths": 15.0,
+        "review_ppv": 0.2204,
+        "reviews_per_shift_mean": 3.98,
+        "reviews_per_shift_p95": 4.0,
+        "total_reviews": 2899
+      }
+    ]
+  },
+  "subgroup_audit_model_top2": {
+    "overall_deaths_reviewed": 0.6615,
+    "icu": {
+      "coronary_care": {
+        "stays": 602,
+        "mortality": 0.1179,
+        "deaths_reviewed": 0.5493,
+        "mean_predicted_risk_h47": 0.107
+      },
+      "cardiac_surgery_recovery": {
+        "stays": 874,
+        "mortality": 0.0526,
+        "deaths_reviewed": 0.3478,
+        "mean_predicted_risk_h47": 0.0454
+      },
+      "medical": {
+        "stays": 1376,
+        "mortality": 0.2115,
+        "deaths_reviewed": 0.7079,
+        "mean_predicted_risk_h47": 0.1831
+      },
+      "surgical": {
+        "stays": 1148,
+        "mortality": 0.1542,
+        "deaths_reviewed": 0.7119,
+        "mean_predicted_risk_h47": 0.1331
+      }
+    },
+    "age_band": {
+      "<50": {
+        "stays": 744,
+        "mortality": 0.0941,
+        "deaths_reviewed": 0.6429,
+        "mean_predicted_risk_h47": 0.087
+      },
+      "50-70": {
+        "stays": 1460,
+        "mortality": 0.1247,
+        "deaths_reviewed": 0.5934,
+        "mean_predicted_risk_h47": 0.1069
+      },
+      ">70": {
+        "stays": 1796,
+        "mortality": 0.1854,
+        "deaths_reviewed": 0.7027,
+        "mean_predicted_risk_h47": 0.1603
+      }
+    },
+    "sex": {
+      "female": {
+        "stays": 1768,
+        "mortality": 0.1612,
+        "deaths_reviewed": 0.6772,
+        "mean_predicted_risk_h47": 0.1373
+      },
+      "male": {
+        "stays": 2228,
+        "mortality": 0.1346,
+        "deaths_reviewed": 0.6467,
+        "mean_predicted_risk_h47": 0.1192
+      }
+    }
+  },
+  "shap_top12": {
+    "Age": 0.3759,
+    "BUN": 0.3355,
+    "GCS": 0.3106,
+    "ICUType": 0.2297,
+    "GCS_max12": 0.1455,
+    "urine_24h": 0.1453,
+    "Weight": 0.1439,
+    "urine_6h": 0.1107,
+    "Platelets": 0.0876,
+    "Lactate": 0.083,
+    "RespRate_min12": 0.0822,
+    "RespRate_max12": 0.0809
+  },
+  "bench_seconds": 227.1
+}
